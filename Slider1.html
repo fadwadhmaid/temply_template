@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Slider</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fa;
+      display: flex;
+      justify-content: center;
+      padding: 40px 0;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 80%; /* occupe 80% de l’écran */
+      max-width: 900px;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      transition: 0.5s;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      border-radius: 20px;
+      display: block;
+    }
+
+    /* Flèches */
+    .btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.7);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    .prev {
+      left: 15px;
+    }
+    .next {
+      right: 15px;
+    }
+
+    /* Points de navigation */
+    .dots {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .dot.active {
+      background: #111;
+    }
+  </style>
+</head>
+<body>
+  <div class="slider-container">
+    <div class="slider">
+      <div class="slide"><img src="https://picsum.photos/id/1015/900/500" alt="Slide 1"></div>
+      <div class="slide"><img src="https://picsum.photos/id/1016/900/500" alt="Slide 2"></div>
+      <div class="slide"><img src="https://picsum.photos/id/1025/900/500" alt="Slide 3"></div>
+    </div>
+
+    <!-- Flèches -->
+    <button class="btn prev">&#10094;</button>
+    <button class="btn next">&#10095;</button>
+
+    <!-- Points -->
+    <div class="dots"></div>
+  </div>
+
+  <script>
+    const slider = document.querySelector(".slider");
+    const slides = document.querySelectorAll(".slide");
+    const prevBtn = document.querySelector(".prev");
+    const nextBtn = document.querySelector(".next");
+    const dotsContainer = document.querySelector(".dots");
+
+    let index = 0;
+
+    // Créer les points
+    slides.forEach((_, i) => {
+      const dot = document.createElement("div");
+      dot.classList.add("dot");
+      if (i === 0) dot.classList.add("active");
+      dot.addEventListener("click", () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll(".dot");
+
+    function updateSlider() {
+      slider.style.transform = `translateX(${-index * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+      });
+    }
+
+    function goToSlide(i) {
+      index = i;
+      updateSlider();
+    }
+
+    nextBtn.addEventListener("click", () => {
+      index = (index + 1) % slides.length;
+      updateSlider();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      index = (index - 1 + slides.length) % slides.length;
+      updateSlider();
+    });
+
+    // Auto-play
+    setInterval(() => {
+      index = (index + 1) % slides.length;
+      updateSlider();
+    }, 4000);
+  </script>
+</body>
+</html>

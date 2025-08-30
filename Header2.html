@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+/* CSS */
+.hero-stars {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #0f172a;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  max-width: 1200px;
+  width: 100%;
+  flex-wrap: wrap;
+  color: #fff;
+}
+
+.hero-text {
+  flex: 1 1 400px;
+  text-align: left;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.hero-btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.hero-btn:hover {
+  transform: scale(1.1);
+}
+
+.hero-image {
+  flex: 1 1 400px;
+  text-align: center;
+}
+
+.hero-image img {
+  max-width: 100%;
+  border-radius: 20px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-content {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 30px;
+  }
+  .hero-text {
+    text-align: center;
+  }
+}
+/* Ajouter à ton CSS existant */
+@keyframes vibrate {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-2px, 2px) rotate(-1deg); }
+  40% { transform: translate(2px, -2px) rotate(1deg); }
+  60% { transform: translate(-2px, 2px) rotate(0deg); }
+  80% { transform: translate(2px, -2px) rotate(-1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.hero-image img {
+  max-width: 100%;
+  border-radius: 20px;
+  animation: vibrate 0.5s infinite; /* vitesse et répétition */
+}
+
+    </style>
+</head>
+<body>
+    
+<!-- HTML -->
+<section class="hero-stars">
+  <canvas id="stars"></canvas>
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Explorez l'univers de vos projets</h1>
+      <p>Des templates modernes et interactifs pour créer vos sites rapidement.</p>
+      <button class="hero-btn">Commencer maintenant</button>
+    </div>
+    <div class="hero-image">
+      <img src="astro.jpg" alt="Illustration">
+    </div>
+  </div>
+</section>
+
+
+
+    <script>
+// JS pour créer les étoiles
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let starsArray = [];
+
+function initStars() {
+  starsArray = [];
+  const count = 150;
+  for (let i = 0; i < count; i++) {
+    starsArray.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      radius: Math.random() * 2,
+      speed: Math.random() * 0.5 + 0.2
+    });
+  }
+}
+initStars();
+
+function animateStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#fff';
+  starsArray.forEach(star => {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+    ctx.fill();
+    star.y -= star.speed;
+    if (star.y < 0) star.y = canvas.height;
+  });
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  initStars();
+});
+
+    </script>
+</body>
+</html>

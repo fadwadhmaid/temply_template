@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Footer 3</title>
+  <style>
+    body {margin:0;font-family:sans-serif;}
+    footer {
+      background:linear-gradient(135deg,#6366f1,#3b82f6);
+      color:#fff;
+      padding:60px 20px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    footer h2 {margin-bottom:20px;}
+    footer .socials a {
+      margin:0 15px;
+      font-size:24px;
+      color:#fff;
+      transition:transform 0.4s;
+    }
+    footer .socials a:hover {transform:translateY(-8px) scale(1.2);}
+    footer::before {
+      content:"";
+      position:absolute;
+      width:200%;
+      height:200%;
+      background:radial-gradient(circle,rgba(255,255,255,0.2) 1%,transparent 70%);
+      animation:move 10s linear infinite;
+    }
+    @keyframes move {
+      from {transform:translate(-50%,-50%) rotate(0);}
+      to {transform:translate(-50%,-50%) rotate(360deg);}
+    }
+    footer p {margin-top:20px;font-size:14px;}
+  </style>
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <footer>
+    <h2>Rejoignez la communauté Temply 🚀</h2>
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>© 2025 Temply. Design moderne et créatif.</p>
+  </footer>
+</body>
+</html>

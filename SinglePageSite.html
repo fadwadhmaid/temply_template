@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenPlants Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f0fdf4;
+            color: #064e3b;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #065f46;
+            color: white;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #d9f99d;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d9f99d;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: white;
+        }
+.hero {
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:0 20px;
+  /* Nouvelle image de fond */
+  background: url('https://cache.marieclaire.fr/data/photo/w1200_h630_c17/6s/plantes-interieur-tropicales.jpg') no-repeat center center;
+  background-size: cover;
+  position: relative;
+  color: white; /* si le texte doit ressortir sur l'image */
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.4); /* optionnel : superposition sombre pour texte lisible */
+  z-index:0;
+}
+
+.hero h2, .hero p, .hero button {
+  position: relative;
+  z-index:1;
+}
+
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #16a34a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.1);
+            background: #15803d;
+        }
+
+        /* Products */
+        section.products {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        section.products h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #16a34a;
+        }
+
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            width: 260px;
+            transition: 0.3s;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(22, 163, 74, 0.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(22, 163, 74, 0.3);
+        }
+
+        .product-card img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            color: #16a34a;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            font-size: 0.9rem;
+            color: #064e3b;
+            margin-bottom: 10px;
+        }
+
+        .product-card .btn-add {
+            background: #4ade80;
+            color: #064e3b;
+        }
+
+        .product-card .btn-add:hover {
+            background: #22c55e;
+        }
+
+        /* Advantages */
+        section.advantages {
+            padding: 80px 20px;
+            background: #dcfce7;
+            text-align: center;
+        }
+
+        .advantages h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #16a34a;
+        }
+
+        .adv-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .adv {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            width: 240px;
+            transition: 0.3s;
+        }
+
+        .adv:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(22, 163, 74, 0.2);
+        }
+
+        .adv h3 {
+            margin-bottom: 10px;
+            color: #16a34a;
+        }
+
+        .adv p {
+            color: #064e3b;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* Testimonials */
+        section.testimonials {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        section.testimonials h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #16a34a;
+        }
+
+        .testimonial-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .testimonial {
+            background: #f0fdf4;
+            border-radius: 16px;
+            padding: 20px;
+            width: 280px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(22, 163, 74, 0.1);
+        }
+
+        .testimonial:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(22, 163, 74, 0.2);
+        }
+
+        .testimonial p {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: #064e3b;
+        }
+
+        .testimonial h4 {
+            color: #16a34a;
+        }
+
+        /* Footer */
+        footer {
+            background: #065f46;
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                background: #065f46;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                width: 200px;
+                border-radius: 12px;
+                padding: 20px;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            .product-grid,
+            .adv-grid,
+            .testimonial-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>GreenPlants</h1>
+        <nav>
+            <span class="menu-toggle">&#9776;</span>
+            <ul>
+                <li><a>Accueil</a></li>
+                <li><a href="#products">Plantes</a></li>
+                <li><a href="#advantages">Avantages</a></li>
+                <li><a href="#testimonials">Avis</a></li>
+                <li><a>Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-content"
+            style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:40px;">
+            <div class="hero-text">
+                <h2>Plantes Naturelles pour Votre Maison</h2>
+                <p>Découvrez notre collection de plantes d'intérieur et d'extérieur, saines et faciles à entretenir.</p>
+                <button class="btn btn-primary">Explorer</button>
+            </div>
+           
+        </div>
+    </section>
+
+
+    <section class="products" id="products">
+        <h2>Nos Plantes</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://png.pngtree.com/png-vector/20240207/ourmid/pngtree-indoor-plant-flowerpot-png-image_11669796.png" alt="Ficus">
+                <h3>Ficus</h3>
+                <p>Plante d'intérieur élégante et facile à entretenir.</p>
+                <button class="btn btn-add">Ajouter au panier</button>
+            </div>
+            <div class="product-card">
+                <img src="https://png.pngtree.com/png-vector/20240721/ourmid/pngtree-artificial-plant-png-image_13182669.png" alt="Monstera">
+                <h3>Monstera</h3>
+                <p>Plante tendance pour décorer vos espaces verts.</p>
+                <button class="btn btn-add">Ajouter au panier</button>
+            </div>
+            <div class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkTUDjv8QYk2C4rgJIQ6pkAHWzfcOHr4OLGXJWlqUMLUw9pD58txkq0Cawt47T4nx8QIw&usqp=CAU" alt="Succulente">
+                <h3>Succulente</h3>
+                <p>Petite plante parfaite pour bureaux et appartements.</p>
+                <button class="btn btn-add">Ajouter au panier</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="advantages" id="advantages">
+        <h2>Pourquoi Choisir Nos Plantes</h2>
+        <div class="adv-grid">
+            <div class="adv">
+                <h3>Naturelles</h3>
+                <p>Nos plantes sont cultivées sans produits chimiques.</p>
+            </div>
+            <div class="adv">
+                <h3>Livraison Rapide</h3>
+                <p>Recevez vos plantes fraîches directement chez vous.</p>
+            </div>
+            <div class="adv">
+                <h3>Faciles à Entretenir</h3>
+                <p>Des conseils simples pour garder vos plantes en pleine santé.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <h2>Avis de Nos Clients</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <p>"Ma maison n'a jamais été aussi vivante grâce à GreenPlants !"</p>
+                <h4>- Emma</h4>
+            </div>
+            <div class="testimonial">
+                <p>"Plantes fraîches et livraison rapide. Très satisfaite !"</p>
+                <h4>- Lucas</h4>
+            </div>
+            <div class="testimonial">
+                <p>"Des plantes magnifiques et faciles à entretenir."</p>
+                <h4>- Sofia</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        &copy; 2025 GreenPlants. Tous droits réservés.
+    </footer>
+
+    <script>
+        // Menu mobile toggle
+        const toggle = document.querySelector('.menu-toggle');
+        const navUl = document.querySelector('nav ul');
+        toggle.addEventListener('click', () => navUl.classList.toggle('show'));
+
+        // Add to cart alert
+        const addButtons = document.querySelectorAll('.btn-add');
+        addButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Plante ajoutée au panier !');
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<div class="btnclass">
+<button class="btn-gradient">Cliquez-moi</button>
+
+</div>
+
+<style>
+    .btnclass{
+        margin-top: 20%;
+        margin-left: 40%;
+    }
+.btn-gradient {
+  padding: 12px 28px;
+  font-size: 16px;
+  color: white;
+  background: linear-gradient(45deg, #3b82f6, #facc15, #10b981);
+  background-size: 200% 200%;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.5s;
+  animation: gradientMove 3s ease infinite;
+}
+
+.btn-gradient:hover {
+  transform: scale(1.1);
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+</style>

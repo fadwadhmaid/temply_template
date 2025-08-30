@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar Moderne</title>
+  <style>
+/* Navbar principale */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: linear-gradient(90deg, #f5f7fa, #7aa880); /* dégradé clair */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Logo */
+.navbar .logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+/* Liens */
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+.navbar ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s;
+}
+.navbar ul li a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background-color: #32843b;
+  left: 0;
+  bottom: -5px;
+  transition: width 0.3s;
+}
+.navbar ul li a:hover::after {
+  width: 100%;
+}
+.navbar ul li a:hover {
+  color: #1b6f25;
+}
+
+/* Bouton connexion */
+.btn-login {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 25px;
+  background-color: #32843b;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #1b6f25;
+}
+
+/* Hamburger menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background-color: #1b6f25;
+  transition: all 0.3s;
+}
+.hamburger.open div:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open div:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open div:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar ul {
+    position: absolute;
+    top: 60px;
+    left: -100%;
+    flex-direction: column;
+    background: linear-gradient(180deg, #f5f7fa, #93bb98);
+    width: 100%;
+    padding: 20px 0;
+    gap: 15px;
+    transition: left 0.3s ease;
+  }
+  .navbar ul.active {
+    left: 0;
+  }
+  .hamburger {
+    display: flex;
+  }
+}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">MyLogo</div>
+  <ul>
+    <li><a href="#">Accueil</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">À propos</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="btn-login">Connexion</button>
+  <div class="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</nav>
+
+<script>
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.navbar ul');
+
+hamburger.addEventListener('click', () => {
+  navMenu.classList.toggle('active');
+  hamburger.classList.toggle('open');
+});
+</script>
+
+</body>
+</html>

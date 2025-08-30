@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonial Card</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .testimonial-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease;
+    }
+    .testimonial-card:hover {
+      transform: rotateY(10deg) rotateX(5deg) scale(1.03);
+    }
+    .testimonial-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+    .stars {
+      color: gold;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+    .testimonial-card p {
+      font-style: italic;
+      color: #555;
+    }
+    .testimonial-card h3 {
+      margin-top: 15px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="testimonial-card">
+    <img src="https://i.pravatar.cc/150?img=5" alt="client">
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <p>"Super service ! Le design est moderne et très intuitif. J'adore ❤️"</p>
+    <h3>Sarah M.</h3>
+  </div>
+</body>
+</html>

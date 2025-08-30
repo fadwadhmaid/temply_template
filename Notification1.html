@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toast Notification</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    /* === Bouton moderne === */
+    .btn {
+      position: relative;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .btn:hover {
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Loader (3 petits points) */
+    .loading-dots {
+      display: none;
+      font-size: 18px;
+      letter-spacing: 3px;
+    }
+
+    /* === Toast === */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: -400px;
+      background: #22c55e;
+      color: white;
+      padding: 16px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      font-weight: bold;
+      transition: right 0.6s ease;
+    }
+
+    .toast.show {
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bouton avec texte et loader -->
+  <button class="btn" id="saveBtn">
+    <span class="btn-text">💾 Enregistrer</span>
+    <span class="loading-dots">⏳</span>
+  </button>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">✅ Enregistré avec succès !</div>
+
+  <script>
+    function showToast() {
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    // Simulation d'un enregistrement
+    const saveBtn = document.getElementById("saveBtn");
+    const btnText = saveBtn.querySelector(".btn-text");
+    const loadingDots = saveBtn.querySelector(".loading-dots");
+
+    saveBtn.addEventListener("click", () => {
+      btnText.style.display = "none";
+      loadingDots.style.display = "inline";
+
+      setTimeout(() => {
+        btnText.style.display = "inline";
+        loadingDots.style.display = "none";
+        showToast();
+      }, 2000); // Simulation de 2s de "chargement"
+    });
+  </script>
+</body>
+</html>

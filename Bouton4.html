@@ -1,0 +1,41 @@
+<div class="btnclass">
+
+<button class="btn-underline">Découvrir</button>
+</div>
+<style>
+          .btnclass{
+        margin-top: 20%;
+        margin-left: 40%;
+    }
+.btn-underline {
+  position: relative;
+  padding: 12px 28px;
+  font-size: 16px;
+  color: #3b82f6;
+  background: transparent;
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.btn-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0;
+  height: 100%;
+  background: #3b82f6;
+  z-index: -1;
+  transition: 0.3s;
+}
+
+.btn-underline:hover::after {
+  width: 100%;
+}
+
+.btn-underline:hover {
+  color: white;
+}
+</style>

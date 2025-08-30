@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landing Page 2</title>
+<style>
+  body { margin:0; font-family:sans-serif; background:#111827; color:white; }
+  section { padding:60px 20px; text-align:center; }
+  h2 { font-size:2.5rem; margin-bottom:40px; color:#facc15; }
+  .cards { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+  .card { background:#1f2937; padding:20px; border-radius:16px; width:280px; transition:0.3s; cursor:pointer; }
+  .card:hover { transform: translateY(-10px); box-shadow:0 15px 30px rgba(250,204,21,0.3); }
+  .card h3 { margin-bottom:15px; color:#3b82f6; }
+  .card p { font-size:0.95rem; line-height:1.4; color:#e5e7eb; }
+  @media(max-width:768px) { .cards { flex-direction:column; align-items:center; } }
+</style>
+</head>
+<body>
+  <section>
+    <h2>Nos Produits</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Brownie Banane</h3>
+        <p>Un délicieux brownie sans sucre, à base de bananes bio et chocolat noir.</p>
+      </div>
+      <div class="card">
+        <h3>Brownie Pomme</h3>
+        <p>Une version fruitée et saine, sans farine ni sucre raffiné.</p>
+      </div>
+      <div class="card">
+        <h3>Cookies Sains</h3>
+        <p>Des cookies croustillants, parfaits pour un snack sain et gourmand.</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

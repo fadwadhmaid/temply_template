@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Portfolio — Fadwa</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7fbfd;
+    --card:#ffffff;
+    --text:#0f1724;
+    --muted:#6b7280;
+    --accent-1:#3dd6b8;   /* teal */
+    --accent-2:#ffb992;   /* peach */
+    --accent-3:#4b5563;   /* slate */
+    --glass: rgba(255,255,255,0.7);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.5;
+    scroll-behavior:smooth;
+  }
+
+  /* HEADER */
+  header{
+    position:fixed;
+    inset:0 0 auto 0;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 28px;
+    gap:20px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid #e6eef3;
+    z-index:1000;
+  }
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{
+    width:44px;height:44px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+    box-shadow:0 6px 18px rgba(59,130,246,0.08);
+    display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+    font-size:18px;
+  }
+  nav{display:flex;gap:16px;align-items:center}
+  nav a{
+    color:var(--muted); text-decoration:none; font-weight:500; padding:8px 12px; border-radius:8px;
+  }
+  nav a:hover{color:var(--text); background:rgba(0,0,0,0.03)}
+
+  /* MOBILE NAV */
+  .menu-toggle{display:none;font-size:22px;cursor:pointer;color:var(--muted)}
+
+  /* MAIN LAYOUT */
+  main{padding-top:92px; max-width:1100px;margin:0 auto;}
+
+  /* HERO */
+  .hero{
+    display:flex;
+    gap:32px;
+    align-items:center;
+    padding:64px 20px;
+    border-radius:14px;
+  }
+  .hero-left{flex:1; padding:20px}
+  .eyebrow{
+    display:inline-block;
+    background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
+    color:white;padding:6px 12px;border-radius:999px;font-weight:600;margin-bottom:16px;
+    box-shadow:0 6px 20px rgba(59,130,246,0.06);
+  }
+  h1{
+    font-size:40px;margin:0 0 12px;line-height:1.03;
+  }
+  .typed{color:var(--accent-3); font-weight:600}
+  p.lead{color:var(--muted); max-width:70%; margin-bottom:18px}
+  .cta-group{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    padding:12px 18px;border-radius:12px;border:none;cursor:pointer;font-weight:700;
+    box-shadow: 0 6px 18px rgba(59,130,246,0.06);
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--accent-1),#22c1a5); color:white}
+  .btn-outline{background:transparent;border:2px solid rgba(15,23,36,0.06); color:var(--text)}
+
+  /* HERO RIGHT - image card */
+  .hero-right{flex:1; display:flex;justify-content:center;align-items:center}
+  .card-plant{
+    width:360px; max-width:92%;
+    border-radius:18px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));
+    padding:18px;
+    box-shadow: 0 30px 60px rgba(2,6,23,0.08);
+    transform: translateY(0);
+    transition:transform .45s cubic-bezier(.2,.9,.2,1);
+  }
+  .card-plant:hover{ transform: translateY(-8px) rotate(-1deg) }
+
+  .plant-img{
+    width:100%; height:220px; border-radius:12px; object-fit:cover; display:block; margin-bottom:12px;
+    background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+  }
+  .card-plant h4{margin:6px 0;color:var(--accent-3)}
+  .meta{display:flex;gap:10px;color:var(--muted);font-size:13px}
+
+  /* SECTIONS */
+  section{padding:56px 20px}
+  .section-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .section-head h2{margin:0;color:var(--accent-3)}
+  .section-sub{color:var(--muted); margin-left:6px}
+
+  /* SKILLS */
+  .skills-grid{display:flex;gap:12px;flex-wrap:wrap}
+  .skill{
+    background:var(--card); padding:12px 14px;border-radius:12px; min-width:140px; box-shadow:0 10px 20px rgba(2,6,23,0.03);
+    transition:transform .25s;
+  }
+  .skill:hover{transform:translateY(-6px)}
+
+  /* PROJECTS */
+  .projects-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;
+  }
+  .project{
+    background:var(--card); border-radius:14px; padding:14px; position:relative; overflow:hidden;
+    transition: transform .35s cubic-bezier(.2,.9,.2,1), box-shadow .35s;
+    box-shadow:0 8px 24px rgba(2,6,23,0.04);
+  }
+  .project:hover{ transform:translateY(-8px); box-shadow:0 28px 60px rgba(2,6,23,0.08) }
+  .project .thumb{height:150px;border-radius:10px;object-fit:cover;width:100%;display:block;margin-bottom:12px}
+  .project h3{margin:6px 0 8px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:linear-gradient(90deg, rgba(59,130,246,0.08), rgba(16,185,129,0.04)); color:var(--accent-3)}
+
+  /* TIMELINE */
+  .timeline{display:flex;flex-direction:column;gap:12px}
+  .time-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);padding:12px;border-radius:10px}
+  .time-item .dot{width:10px;height:10px;border-radius:50%;background:var(--accent-1);margin-top:8px}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+  .contact-card{background:var(--card);padding:18px;border-radius:12px}
+  form input, form textarea{
+    width:100%;padding:12px;border-radius:10px;border:1px solid #e6eef3;margin-bottom:12px;
+  }
+  form button{width:100%; padding:12px;border-radius:10px;background:var(--accent-2);border:none;color:white;font-weight:700;cursor:pointer}
+
+  /* FOOTER */
+  footer{padding:36px 20px;color:var(--muted);text-align:center}
+
+  /* MODAL */
+  .modal{
+    position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:2000;
+  }
+  .modal.open{display:flex}
+  .modal-card{
+    width:min(880px,92%);background:var(--card);padding:20px;border-radius:14px;box-shadow:0 30px 60px rgba(2,6,23,0.18);
+  }
+  .modal-card img{width:100%;height:320px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+
+  /* SMALL SCREENS */
+  @media(max-width:900px){
+    .hero{flex-direction:column-reverse;padding:30px 20px}
+    .hero-left p.lead{max-width:100%}
+    .contact-grid{grid-template-columns:1fr}
+    header{padding:14px 18px}
+    nav{display:none}
+    .menu-toggle{display:block}
+  }
+
+  /* Subtle reveal animations */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+  .reveal.visible{opacity:1; transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">FD</div>
+    <div>
+      <div style="font-weight:700">Fadwa Dhemaeid</div>
+      <div style="font-size:12px;color:var(--muted)">Web Developer</div>
+    </div>
+  </div>
+
+  <nav aria-label="Main navigation">
+    <a href="">Home</a>
+    <a href="">Projets</a>
+    <a href="">Compétences</a>
+    <a href="">Contact</a>
+  </nav>
+
+  <div class="menu-toggle" id="menuToggle" aria-hidden="true">☰</div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-left reveal">
+      <span class="eyebrow">Dév · Frontend · UI</span>
+      <h1>Bonjour, je suis <span style="color:var(--accent-3)">Fadwa</span> — <span class="typed"></span></h1>
+      <p class="lead">Je conçois des expériences web modernes, accessibles et performantes. J’aime transformer des idées en interfaces claires et attractives.</p>
+      <div class="cta-group">
+        <button class="btn btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Voir mes projets</button>
+        <button class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Me contacter</button>
+      </div>
+    </div>
+
+    <div class="hero-right reveal">
+      <article class="card-plant" id="tiltCard">
+        <img class="plant-img" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7a0e7f4a7a1b4a1d83f4b8f8f2b6d3e6" alt="plant">
+        <h4>Green Plants E-commerce (exemple)</h4>
+        <div class="meta">React · Tailwind · Stripe</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <h2>Projets</h2>
+      <div class="section-sub">Sélection de réalisations récentes</div>
+    </div>
+
+    <div class="projects-grid">
+      <article class="project reveal" data-index="1" data-title="Plant Shop" data-img="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1400&auto=format&fit=crop&s=2b1e2f0f08d2a9c8b7f1f4b0c5b6c8e6" data-desc="E-commerce pour plantes avec panier, filtres et paiement.">
+        <img class="thumb" src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=800&auto=format&fit=crop&s=2b1e2f0f08d2a9c8b7f1f4b0c5b6c8e6" alt="">
+        <h3>Plant Shop</h3>
+        <p>Site e-commerce orienté plantes et jardins.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node</span><span class="tag">Stripe</span></div>
+      </article>
+
+      <article class="project reveal" data-index="2" data-title="Portfolio Animé" data-img="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop&s=3e1f8a3c6f1b4e2f9d4a8f6d2b3c4e9f" data-desc="Portfolio avec animations JS, SVG et transitions fluide.">
+        <img class="thumb" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop&s=3e1f8a3c6f1b4e2f9d4a8f6d2b3c4e9f" alt="">
+        <h3>Portfolio Animé</h3>
+        <p>Interface créative et interactive.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+      </article>
+
+      <article class="project reveal" data-index="3" data-title="Dashboard Data" data-img="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1400&auto=format&fit=crop&s=7e6b7c3b3c7f9b8d2f4c5a6b7c8d9e1f" data-desc="Dashboard analytique avec visualisations et filtres avancés.">
+        <img class="thumb" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=800&auto=format&fit=crop&s=7e6b7c3b3c7f9b8d2f4c5a6b7c8d9e1f" alt="">
+        <h3>Dashboard Data</h3>
+        <p>Visualisations interactives pour KPIs.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">D3</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+      <h2>Compétences</h2>
+      <div class="section-sub">Tech & outils</div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill reveal"><strong>Frontend</strong><div style="color:var(--muted);margin-top:6px">HTML · CSS · JS · React · Vue</div></div>
+      <div class="skill reveal"><strong>Backend</strong><div style="color:var(--muted);margin-top:6px">Node · Express · PostgreSQL</div></div>
+      <div class="skill reveal"><strong>Design</strong><div style="color:var(--muted);margin-top:6px">Figma · UX · Prototyping</div></div>
+      <div class="skill reveal"><strong>DevOps</strong><div style="color:var(--muted);margin-top:6px">Docker · CI/CD</div></div>
+    </div>
+  </section>
+
+  <!-- TIMELINE / EXPERIENCE -->
+  <section>
+    <div class="section-head">
+      <h2>Parcours</h2>
+      <div class="section-sub">Expériences & formations</div>
+    </div>
+    <div class="timeline">
+      <div class="time-item reveal">
+        <div class="dot"></div>
+        <div>
+          <strong>2024 — Stage Développeuse Frontend</strong>
+          <div style="color:var(--muted)">Company XYZ — Création d'interfaces réactives</div>
+        </div>
+      </div>
+
+      <div class="time-item reveal">
+        <div class="dot"></div>
+        <div>
+          <strong>2023 — Licence Informatique</strong>
+          <div style="color:var(--muted)">Université — Spécialité Web</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-head">
+      <h2>Contact</h2>
+      <div class="section-sub">Discutons de votre projet</div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Envoyer un message</h3>
+        <form id="contactForm">
+          <input type="text" name="name" placeholder="Votre nom" required>
+          <input type="email" name="email" placeholder="Votre email" required>
+          <textarea name="message" rows="6" placeholder="Votre message..." required></textarea>
+          <button type="submit">Envoyer</button>
+        </form>
+      </div>
+
+      <aside class="contact-card reveal">
+        <h3>Infos</h3>
+        <p style="color:var(--muted)">Email: <a href="mailto:fadwa@example.com">fadwa@example.com</a></p>
+        <p style="color:var(--muted)">Téléphone: +216 00 000 000</p>
+        <div style="margin-top:12px">
+          <strong>Disponibilité:</strong> Freelance · Temps plein
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 Fadwa Dhemaeid — Web Developer · <span style="color:var(--muted)">Made with ❤️</span>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card" role="document">
+    <button id="closeModal" style="float:right;border:none;background:none;font-size:18px;cursor:pointer">✕</button>
+    <h3 id="modalTitle">Titre</h3>
+    <img id="modalImg" src="" alt="">
+    <p id="modalDesc"></p>
+  </div>
+</div>
+
+<script>
+/* -------------------------
+  1) Typing effect for hero
+--------------------------*/
+const phrases = ["Frontend Engineer", "UI/UX Enthusiast", "React & Vue Lover", "Designer of Experiences"];
+let i = 0, j = 0, current = '', isDeleting = false;
+const typedEl = document.querySelector('.typed');
+
+function type(){
+  if (!typedEl) return;
+  if(i >= phrases.length) i = 0;
+  const full = phrases[i];
+  if(isDeleting){
+    current = full.substring(0, j--);
+  } else {
+    current = full.substring(0, j++);
+  }
+  typedEl.textContent = current;
+  if(!isDeleting && j === full.length+1){ isDeleting = true; setTimeout(type, 900); }
+  else if(isDeleting && j === 0){ isDeleting = false; i++; setTimeout(type, 300); }
+  else setTimeout(type, isDeleting ? 40 : 70);
+}
+type();
+
+/* -------------------------
+  2) Scroll reveal simple
+--------------------------*/
+const revealElems = document.querySelectorAll('.reveal');
+const revealOnScroll = () => {
+  const trigger = window.innerHeight * 0.85;
+  revealElems.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < trigger) el.classList.add('visible');
+  });
+};
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+/* -------------------------
+  3) Modal project preview
+--------------------------*/
+const modal = document.getElementById('modal');
+const closeModal = document.getElementById('closeModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalImg = document.getElementById('modalImg');
+const modalDesc = document.getElementById('modalDesc');
+
+document.querySelectorAll('.project').forEach(card => {
+  card.addEventListener('click', () => {
+    const title = card.dataset.title || card.querySelector('h3').innerText;
+    const img = card.dataset.img || card.querySelector('.thumb').src;
+    const desc = card.dataset.desc || card.querySelector('p').innerText;
+    modalTitle.innerText = title;
+    modalImg.src = img;
+    modalDesc.innerText = desc;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+  });
+});
+closeModal.addEventListener('click', () => {
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+});
+modal.addEventListener('click', e => { if(e.target === modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); } });
+
+/* -------------------------
+  4) Simple tilt effect on hero card (mouse)
+--------------------------*/
+const tilt = document.getElementById('tiltCard');
+if(tilt){
+  tilt.addEventListener('mousemove', e => {
+    const rect = tilt.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    tilt.style.transform = `rotateX(${(-y*6)}deg) rotateY(${(x*6)}deg) translateZ(0)`;
+  });
+  tilt.addEventListener('mouseleave', () => { tilt.style.transform = ''; });
+}
+
+/* -------------------------
+  5) Contact form fake submit (demo)
+--------------------------*/
+const contactForm = document.getElementById('contactForm');
+if(contactForm){
+  contactForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = contactForm.querySelector('button');
+    btn.textContent = 'Envoi...';
+    setTimeout(()=> {
+      btn.textContent = 'Envoyé ✓';
+      contactForm.reset();
+      setTimeout(()=> btn.textContent = 'Envoyer', 1800);
+    }, 900);
+  });
+}
+
+/* -------------------------
+  6) Mobile menu toggle (very simple)
+--------------------------*/
+const menuToggle = document.getElementById('menuToggle');
+menuToggle.addEventListener('click', () => {
+  const nav = document.querySelector('nav');
+  if(nav.style.display === 'flex') nav.style.display = '';
+  else nav.style.display = 'flex';
+});
+</script>
+</body>
+</html>

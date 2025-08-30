@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+ body {
+      display:flex; justify-content:center; align-items:center;
+      height:100vh; background:#0f172a; font-family:sans-serif;
+    }
+    .login-box {
+      background:#1e293b; padding:40px; border-radius:15px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.4); width:300px; color:#fff;
+    }
+    .login-box h2 {text-align:center; margin-bottom:20px;}
+    .form-control {
+      position:relative; margin:20px 0;
+    }
+    .form-control input {
+      background:transparent; border:none; border-bottom:2px solid #555;
+      width:100%; padding:10px 0; font-size:1rem; color:#fff;
+      outline:none;
+    }
+    .form-control label {
+      position:absolute; top:10px; left:0;
+      pointer-events:none; display:flex;
+    }
+    .form-control label span {
+      display:inline-block; font-size:1rem;
+      transition:0.3s; transform:translateY(0);
+    }
+    .form-control input:focus + label span,
+    .form-control input:valid + label span {
+      color:#3b82f6;
+      transform:translateY(-25px);
+    }
+    button {
+      width:100%; padding:10px; margin-top:20px;
+      background:#3b82f6; border:none; border-radius:30px; color:#fff;
+      cursor:pointer;
+    }
+    </style>
+</head>
+<body>
+<div class="login-box">
+  <h2>Login</h2>
+  <div class="form-control">
+    <input type="text" required>
+    <label>
+      <span style="transition-delay:0ms">E</span>
+      <span style="transition-delay:50ms">m</span>
+      <span style="transition-delay:100ms">a</span>
+      <span style="transition-delay:150ms">i</span>
+      <span style="transition-delay:200ms">l</span>
+    </label>
+  </div>
+  <div class="form-control">
+    <input type="password" required>
+    <label>
+      <span style="transition-delay:0ms">P</span>
+      <span style="transition-delay:50ms">a</span>
+      <span style="transition-delay:100ms">s</span>
+      <span style="transition-delay:150ms">s</span>
+      <span style="transition-delay:200ms">w</span>
+      <span style="transition-delay:250ms">o</span>
+      <span style="transition-delay:300ms">r</span>
+      <span style="transition-delay:350ms">d</span>
+    </label>
+  </div>
+  <button>Login</button>
+</div>
+
+    <script>
+
+    </script>
+</body>
+</html>

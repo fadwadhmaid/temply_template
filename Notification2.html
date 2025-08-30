@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Badge</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f1f5f9;
+    }
+
+    .bell {
+      position: relative;
+      font-size: 48px;
+      cursor: pointer;
+    }
+
+    .badge {
+      position: absolute;
+      top: 0;
+      right: -4px;
+      background: #ef4444;
+      color: white;
+      font-size: 14px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bell" onclick="resetBadge()">🔔
+    <span id="badge" class="badge">3</span>
+  </div>
+
+  <script>
+    function resetBadge() {
+      document.getElementById("badge").style.display = "none";
+      alert("Vous avez consulté vos notifications !");
+    }
+  </script>
+</body>
+</html>

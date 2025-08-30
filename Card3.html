@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+ body {background:#f9fafb; display:flex; justify-content:center; align-items:center; height:100vh;}
+    .blog-card {
+      background:#fff; border-radius:20px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.1);
+      width:320px; overflow:hidden; transition:0.3s;
+    }
+    .blog-card img {width:100%; height:180px; object-fit:cover;}
+    .content {padding:20px;}
+    .content h3 {font-size:1.2rem; margin-bottom:10px;}
+    .content p {color:#555; font-size:0.9rem; max-height:40px; overflow:hidden; transition:max-height 0.3s ease;}
+    .btn {
+      display:inline-block; margin-top:10px;
+      background:#ef4444; color:#fff; border:none;
+      padding:8px 15px; border-radius:20px; cursor:pointer;
+    }
+    </style>
+</head>
+<body>
+<div class="blog-card">
+  <img src="https://hibu.com/var/site/storage/images/_aliases/post_full/3/6/8/9/329863-4-eng-US/f18b921b59dc-image-2478__5Tips_BlogFeatureImage.jpg" alt="Blog">
+  <div class="content">
+    <h3>5 Tips for Modern Web Design</h3>
+    <p id="excerpt">
+      Good web design is essential for user experience. In this article, we’ll explore
+      5 simple yet effective tips to make your website look modern, clean, and user-friendly.
+      Responsive design, clear typography, and proper spacing can transform your website.
+    </p>
+    <button class="btn" onclick="toggleReadMore(this)">Read More</button>
+  </div>
+</div>
+    
+    <script>
+ function toggleReadMore(btn) {
+    const excerpt = document.getElementById("excerpt");
+    if (excerpt.style.maxHeight === "none") {
+      excerpt.style.maxHeight = "40px";
+      btn.innerText = "Read More";
+    } else {
+      excerpt.style.maxHeight = "none";
+      btn.innerText = "Show Less";
+    }
+  }
+    </script>
+</body>
+</html>

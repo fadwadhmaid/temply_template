@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials Carousel</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(120deg, #74ebd5, #ACB6E5);
+    }
+    .carousel {
+      width: 350px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+    }
+    .carousel img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+    .carousel p {
+      font-style: italic;
+      color: #555;
+    }
+    .carousel h3 {
+      margin-top: 10px;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="carousel">
+    <img id="client-img" src="https://i.pravatar.cc/150?img=10" alt="client">
+    <p id="client-text">"Un travail exceptionnel ! Le service client est au top."</p>
+    <h3 id="client-name">David L.</h3>
+  </div>
+
+  <script>
+    const testimonials = [
+      {
+        img: "https://i.pravatar.cc/150?img=10",
+        text: `"Un travail exceptionnel ! Le service client est au top."`,
+        name: "David L."
+      },
+      {
+        img: "https://i.pravatar.cc/150?img=15",
+        text: `"Je recommande vivement, design moderne et rapide."`,
+        name: "Laura P."
+      },
+      {
+        img: "https://i.pravatar.cc/150?img=20",
+        text: `"Interface intuitive, expérience utilisateur excellente !"`,
+        name: "Karim B."
+      }
+    ];
+
+    let index = 0;
+    function showTestimonial() {
+      document.getElementById("client-img").src = testimonials[index].img;
+      document.getElementById("client-text").textContent = testimonials[index].text;
+      document.getElementById("client-name").textContent = testimonials[index].name;
+      index = (index + 1) % testimonials.length;
+    }
+    setInterval(showTestimonial, 3000);
+  </script>
+</body>
+</html>
